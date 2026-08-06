@@ -13,32 +13,18 @@
   margin-bottom: 28px;
 }
 
-.download-cta-phones {
-  position: relative;
+.download-cta-visual {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 400px;
 }
 
-.dl-phone-left {
-  transform: rotate(-10deg) translateX(24px);
-  z-index: 1;
-}
-
-.dl-phone-right {
-  transform: rotate(8deg) translateX(-24px);
-  z-index: 2;
-}
-
-.dl-phone-left .phone-frame,
-.dl-phone-right .phone-frame {
-  width: 200px;
-}
-
-.dl-phone-left .phone-screen,
-.dl-phone-right .phone-screen {
-  min-height: 360px;
+.download-cta-image {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 40px rgba(15, 23, 42, 0.28));
 }
 
 @media (max-width: 768px) {
@@ -56,20 +42,8 @@
     justify-content: center;
   }
 
-  .download-cta-phones {
-    min-height: 280px;
-  }
-
-  .dl-phone-left {
-    display: none;
-  }
-
-  .dl-phone-right {
-    transform: none;
-  }
-
-  .dl-phone-right .phone-frame {
-    width: 180px;
+  .download-cta-image {
+    max-width: 360px;
   }
 
   .download-cta {
