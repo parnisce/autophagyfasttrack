@@ -1,13 +1,14 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import './Header.css'
 
 const navLinks = [
-  { label: 'App Features', href: '#features' },
-  { label: 'App Preview', href: '#preview' },
-  { label: 'Why Us', href: '#why-us' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Blog', href: '#blog' },
+  { label: 'App Features', href: '/#features' },
+  { label: 'App Preview', href: '/#preview' },
+  { label: 'Why Us', href: '/#why-us' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Blog', href: '/blog' },
 ]
 
 function ThemeToggle() {
@@ -47,9 +48,9 @@ export default function Header() {
   return (
     <header className="header">
       <div className="header-inner">
-        <a href="#home" className="header-logo" onClick={closeMenu}>
+        <Link to="/" className="header-logo" onClick={closeMenu}>
           <img src="/logo.png" alt="Autophagy Fasting Tracker" />
-        </a>
+        </Link>
 
         <nav className={`header-nav ${menuOpen ? 'open' : ''}`}>
           {navLinks.map((link) => (
@@ -66,14 +67,14 @@ export default function Header() {
             <ThemeToggle />
             <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
           </div>
-          <a href="#download" className="header-link header-link--mobile-cta" onClick={closeMenu}>
+          <a href="/#download" className="header-link header-link--mobile-cta" onClick={closeMenu}>
             Download App
           </a>
         </nav>
 
         <div className="header-actions">
           <ThemeToggle />
-          <a href="#download" className="header-download">
+          <a href="/#download" className="header-download">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
