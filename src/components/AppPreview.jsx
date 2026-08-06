@@ -1,4 +1,3 @@
-import PhoneMockup from './PhoneMockup'
 import ScrollReveal, { ScrollRevealText } from './ScrollReveal'
 import './AppPreview.css'
 
@@ -10,7 +9,7 @@ const previews = [
     description:
       'Everyone\'s body is different. Enter your weight, age, and activity level to get a personalized timeline — showing when autophagy likely begins, when it peaks, calories burned, and water needs.',
     image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80',
-    phone: 'calculator',
+    phoneImage: '/images/autophagy-timeline-tracker.png',
   },
   {
     step: '02',
@@ -19,7 +18,7 @@ const previews = [
     description:
       'Whether you\'re starting with 12:12 or going deep with 20:4, choose your goals and eating window. We create a step-by-step plan that grows with you — no burnout, no guesswork.',
     image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&q=80',
-    phone: 'dashboard',
+    phoneImage: '/images/plan-built-around-your-life.png',
   },
   {
     step: '03',
@@ -28,7 +27,7 @@ const previews = [
     description:
       'Precision fasting timers, hydration tracking, and weekly progress insights on fat burn and autophagy milestones — so you always know where you stand.',
     image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80',
-    phone: 'dashboard',
+    phoneImage: '/images/stay-on-track-every-fast.png',
   },
   {
     step: '04',
@@ -37,7 +36,7 @@ const previews = [
     description:
       'Personalized tips, fasting articles, and daily check-ins based on your body type and goals. Every fast gets smarter than the last.',
     image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80',
-    phone: 'splash',
+    phoneImage: '/images/learn-as-you-heal.png',
   },
 ]
 
@@ -70,7 +69,11 @@ export default function AppPreview() {
               <div className="preview-visual">
                 <img src={item.image} alt="" className="preview-image" />
                 <div className="preview-phone">
-                  <PhoneMockup variant={item.phone} />
+                  <img
+                    src={item.phoneImage}
+                    alt={`${item.title} app preview`}
+                    className="preview-phone-image"
+                  />
                 </div>
               </div>
               <div className="preview-content">

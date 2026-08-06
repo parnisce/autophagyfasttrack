@@ -1,4 +1,3 @@
-import PhoneMockup from './PhoneMockup'
 import ScrollReveal from './ScrollReveal'
 import StoreBadges from './StoreBadges'
 import './DownloadCTA.css'
@@ -19,9 +18,12 @@ export default function DownloadCTA() {
           <StoreBadges />
         </ScrollReveal>
 
-        <ScrollReveal className="download-cta-phones" delay={150} aria-hidden="true">
-          <PhoneMockup variant="dashboard" className="dl-phone-left" />
-          <PhoneMockup variant="calculator" className="dl-phone-right" />
+        <ScrollReveal className="download-cta-visual" delay={150}>
+          <img
+            src="/images/download-the-app.png"
+            alt="Autophagy FastTrack app schedule and timeline tracker on a tablet"
+            className="download-cta-image"
+          />
         </ScrollReveal>
       </div>
     </section>

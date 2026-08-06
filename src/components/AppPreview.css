@@ -54,6 +54,13 @@
   min-height: 320px;
 }
 
+.preview-phone-image {
+  width: 180px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 28px rgba(15, 23, 42, 0.22));
+}
+
 .preview-step {
   display: block;
   font-size: 0.8125rem;
@@ -112,6 +119,10 @@
 
   .preview-phone .phone-screen {
     min-height: 280px;
+  }
+
+  .preview-phone-image {
+    width: 160px;
   }
 
   .preview-rows {
