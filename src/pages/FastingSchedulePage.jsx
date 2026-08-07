@@ -4,11 +4,15 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import StoreBadges from '../components/StoreBadges'
 import CustomSelect from '../components/CustomSelect'
+import PageMeta from '../components/PageMeta'
 import {
   DAY_NAMES,
   downloadScheduleIcs,
   generateFastingSchedule,
 } from '../utils/fastingScheduleGenerator'
+import { pageMeta } from '../data/pageMeta'
+import { scheduleSchema } from '../data/schema'
+import JsonLd from '../components/JsonLd'
 import './AutophagyCalculator.css'
 import './FastingSchedule.css'
 
@@ -65,6 +69,8 @@ export default function FastingSchedulePage() {
 
   return (
     <>
+      <PageMeta {...pageMeta.schedule} />
+      <JsonLd data={scheduleSchema()} />
       <Header />
       <div className="calc-page">
         <section className="calc-hero">

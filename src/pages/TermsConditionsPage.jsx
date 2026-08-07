@@ -1,11 +1,17 @@
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import PageMeta from '../components/PageMeta'
+import JsonLd from '../components/JsonLd'
+import { pageMeta } from '../data/pageMeta'
+import { termsSchema } from '../data/schema'
 import './LegalPage.css'
 
 export default function TermsConditionsPage() {
   return (
     <>
+      <PageMeta {...pageMeta.terms} />
+      <JsonLd data={termsSchema()} />
       <Header />
       <div className="legal-page">
         <section className="legal-hero">

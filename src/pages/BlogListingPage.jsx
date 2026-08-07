@@ -2,13 +2,19 @@ import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import BlogCard from '../components/BlogCard'
+import PageMeta from '../components/PageMeta'
+import JsonLd from '../components/JsonLd'
 import { blogPosts } from '../data/blogPosts'
+import { pageMeta } from '../data/pageMeta'
+import { blogListingSchema } from '../data/schema'
 import './BlogPages.css'
 import '../components/Blog.css'
 
 export default function BlogListingPage() {
   return (
     <>
+      <PageMeta {...pageMeta.blog} />
+      <JsonLd data={blogListingSchema(blogPosts)} />
       <Header />
       <div className="blog-page">
         <section className="blog-page-hero">

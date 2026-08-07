@@ -4,7 +4,11 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import StoreBadges from '../components/StoreBadges'
 import CustomSelect from '../components/CustomSelect'
+import PageMeta from '../components/PageMeta'
+import JsonLd from '../components/JsonLd'
 import { calculateAutophagy } from '../utils/autophagyCalculator'
+import { pageMeta } from '../data/pageMeta'
+import { calculatorSchema } from '../data/schema'
 import './AutophagyCalculator.css'
 
 const activityOptions = [
@@ -48,6 +52,8 @@ export default function AutophagyCalculatorPage() {
 
   return (
     <>
+      <PageMeta {...pageMeta.calculator} />
+      <JsonLd data={calculatorSchema()} />
       <Header />
       <div className="calc-page">
         <section className="calc-hero">
