@@ -1,7 +1,11 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import PageMeta from '../components/PageMeta'
+import JsonLd from '../components/JsonLd'
 import { getPostBySlug } from '../data/blogPosts'
+import { blogPostMeta } from '../data/pageMeta'
+import { blogPostSchema } from '../data/schema'
 import './BlogPages.css'
 
 export default function BlogPostPage() {
@@ -12,8 +16,22 @@ export default function BlogPostPage() {
     return <Navigate to="/blog" replace />
   }
 
+  const meta = blogPostMeta[slug] ?? {
+    path: `/blog/${slug}`,
+    title: `${post.title} | Autophagy FastTrack`,
+    description: post.excerpt,
+  }
+
   return (
     <>
+      <PageMeta
+        title={meta.title}
+        description={meta.description}
+        path={meta.path ?? `/blog/${slug}`}
+        image={post.image}
+        type="article"
+      />
+      <JsonLd data={blogPostSchema(post, meta)} />
       <Header />
       <div className="blog-page">
         <section className="container blog-post-hero">

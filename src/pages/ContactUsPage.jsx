@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import PageMeta from '../components/PageMeta'
+import JsonLd from '../components/JsonLd'
+import { pageMeta } from '../data/pageMeta'
+import { contactSchema } from '../data/schema'
 import './LegalPage.css'
 import './ContactUsPage.css'
 
@@ -70,6 +74,8 @@ export default function ContactUsPage() {
 
   return (
     <>
+      <PageMeta {...pageMeta.contact} />
+      <JsonLd data={contactSchema()} />
       <Header />
       <div className="legal-page contact-page">
         <section className="legal-hero">

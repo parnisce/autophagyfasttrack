@@ -7,6 +7,7 @@ import TermsConditionsPage from './pages/TermsConditionsPage'
 import ContactUsPage from './pages/ContactUsPage'
 import BlogListingPage from './pages/BlogListingPage'
 import BlogPostPage from './pages/BlogPostPage'
+import ReportAuditPage from './pages/ReportAuditPage'
 
 export default function App() {
   return (
@@ -20,6 +21,8 @@ export default function App() {
         <Route path="/contact-us" element={<ContactUsPage />} />
         <Route path="/blog" element={<BlogListingPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/report-audit" element={<ReportAuditPage />} />
+        <Route path="/report-audit/" element={<ReportAuditPage />} />
       </Routes>
     </BrowserRouter>
   )
