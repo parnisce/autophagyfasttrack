@@ -17,7 +17,7 @@ const summaryStats = [
   { value: '10/10', label: 'With OG Tags', tone: 'ok' },
   { value: '10/10', label: 'With Canonical', tone: 'ok' },
   { value: '10/10', label: 'Unique Titles', tone: 'ok' },
-  { value: '1/4', label: 'Active Trackers', tone: 'warn' },
+  { value: '2/4', label: 'Active Trackers', tone: 'ok' },
 ]
 
 const uxIssues = [
@@ -75,11 +75,11 @@ const trackers = [
     notes: 'Detected on production. Privacy-friendly page analytics via Cloudflare.',
   },
   {
-    tool: 'Google Tag Manager / GA4',
-    id: '—',
-    source: '—',
-    status: 'Not Installed',
-    notes: 'Not present in index.html or app bundle. Add GTM or GA4 if campaign attribution is needed.',
+    tool: 'Google Analytics (GA4)',
+    id: 'G-P38LNT612Q',
+    source: 'https://www.googletagmanager.com/gtag/js?id=G-P38LNT612Q',
+    status: 'Active',
+    notes: 'Loaded globally via gtag.js in index.html.',
   },
   {
     tool: 'Facebook Pixel / Meta',
@@ -272,10 +272,10 @@ const phase2 = [
     fix: 'Use primary-market or locale-agnostic App Store link',
   },
   {
-    priority: 'Medium',
+    priority: 'Low',
     scope: 'Analytics',
-    issue: 'Only Cloudflare Insights present',
-    fix: 'Add GA4/GTM (and Meta Pixel if ads run) with consent handling',
+    issue: 'GA4 (G-P38LNT612Q) installed; Meta Pixel still optional',
+    fix: 'Add Meta Pixel only if Meta ads or retargeting are planned; consider consent banner if required by region',
   },
   {
     priority: 'Medium',
