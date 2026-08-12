@@ -17,7 +17,7 @@ const summaryStats = [
   { value: '10/10', label: 'With OG Tags', tone: 'ok' },
   { value: '10/10', label: 'With Canonical', tone: 'ok' },
   { value: '10/10', label: 'Unique Titles', tone: 'ok' },
-  { value: '2/4', label: 'Active Trackers', tone: 'ok' },
+  { value: '3/4', label: 'Active Trackers', tone: 'ok' },
 ]
 
 const uxIssues = [
@@ -83,10 +83,10 @@ const trackers = [
   },
   {
     tool: 'Facebook Pixel / Meta',
-    id: '—',
-    source: '—',
-    status: 'Not Installed',
-    notes: 'Not installed. Add if Meta ads or retargeting are planned.',
+    id: '847010764649627',
+    source: 'https://connect.facebook.net/en_US/fbevents.js',
+    status: 'Active',
+    notes: 'Loaded globally via Meta Pixel snippet in index.html (PageView).',
   },
   {
     tool: 'App Store / Play Store deep links',
@@ -274,8 +274,8 @@ const phase2 = [
   {
     priority: 'Low',
     scope: 'Analytics',
-    issue: 'GA4 (G-P38LNT612Q) installed; Meta Pixel still optional',
-    fix: 'Add Meta Pixel only if Meta ads or retargeting are planned; consider consent banner if required by region',
+    issue: 'GA4 and Meta Pixel installed sitewide',
+    fix: 'Consider a consent banner if required by region; fire additional Pixel events (Lead, Purchase) on key CTAs if needed',
   },
   {
     priority: 'Medium',
