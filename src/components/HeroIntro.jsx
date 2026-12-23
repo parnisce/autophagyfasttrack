@@ -1,7 +1,8 @@
 import ScrollReveal from './ScrollReveal'
+import SectionCta from './SectionCta'
 import './HeroIntro.css'
 
-export default function HeroIntro() {
+export default function HeroIntro({ showMoreLink = false }) {
   return (
     <section id="about" className="hero-intro section-dark">
       <div className="container hero-intro-grid">
@@ -26,17 +27,19 @@ export default function HeroIntro() {
             About <span className="intro-accent">Us</span>
           </h2>
           <p>
-            Autophagy FastTrack is a science-backed fasting tracker built to
-            show you exactly when autophagy begins in your body. Instead of
-            guessing when healing starts, our app uses your personal data to
-            create a customized timeline.
+            Autophagy FastTrack is a fasting tracker built around autophagy.
+            Instead of guessing, our app uses your details and general
+            research to estimate when autophagy may begin and shows it on a
+            live timeline.
           </p>
           <p>
             Every fast becomes purposeful, informed, and effective — whether
-            you&apos;re just starting with 12:12 or going deep into extended
-            fasting for cellular repair.
+            you&apos;re just starting with a 12-hour overnight fast or building
+            up gradually. Timelines are estimates, not medical advice.
           </p>
         </ScrollReveal>
+
+        {showMoreLink && <SectionCta to="/about-us">More about us</SectionCta>}
       </div>
     </section>
   )

@@ -1,11 +1,12 @@
-export const blogPosts = [
+const basePosts = [
   {
     slug: 'when-does-autophagy-actually-start',
     tag: 'Fasting Basics',
     title: 'When Does Autophagy Actually Start? A Science-Backed Guide',
     excerpt:
       "Autophagy doesn't begin the moment you stop eating. Learn the real timeline and how to optimize your fasts for cellular healing.",
-    image: '/images/blog/autophagy-guide.png',
+    image: '/images/blog/autophagy-guide.jpg',
+    ogImage: '/images/og/blog-when-does-autophagy-actually-start.jpg',
     imageAlt: 'Abstract cellular renewal illustration in purple and pink',
     readTime: '6 min read',
     date: 'July 12, 2025',
@@ -44,7 +45,8 @@ export const blogPosts = [
     title: '12:12 vs 16:8 vs 20:4 — Which Schedule Is Right for You?',
     excerpt:
       'Not all fasting windows work for everyone. Compare the most popular schedules and find the one that fits your lifestyle.',
-    image: '/images/blog/fasting-schedules.png',
+    image: '/images/blog/fasting-schedules.jpg',
+    ogImage: '/images/og/blog-12-12-vs-16-8-vs-20-4-which-schedule.jpg',
     imageAlt: 'Fasting schedule comparison with clock arcs',
     readTime: '5 min read',
     date: 'June 28, 2025',
@@ -88,7 +90,8 @@ export const blogPosts = [
     title: '5 Ways to Beat Fasting Cravings Without Breaking Your Fast',
     excerpt:
       'Cravings hit hardest in the first few hours. Here are proven distraction techniques to keep you on track.',
-    image: '/images/blog/beat-cravings.png',
+    image: '/images/blog/beat-cravings.jpg',
+    ogImage: '/images/og/blog-5-ways-to-beat-fasting-cravings.jpg',
     imageAlt: 'Mindful wellness illustration for beating cravings',
     readTime: '4 min read',
     date: 'June 15, 2025',
@@ -127,6 +130,32 @@ export const blogPosts = [
   },
 ]
 
+import { extraPosts } from './blogPostsExtra.js'
+import { blogPostMeta } from './pageMeta.js'
+
+// Newest first.
+export const blogPosts = [...extraPosts, ...basePosts].sort(
+  (a, b) => new Date(b.date) - new Date(a.date),
+)
+
 export function getPostBySlug(slug) {
   return blogPosts.find((post) => post.slug === slug)
+}
+
+// Meta used for <title>, description, canonical path and Open Graph.
+export function getPostMeta(post) {
+  const legacy = blogPostMeta[post.slug]
+  if (legacy) return legacy
+  return {
+    path: `/blog/${post.slug}`,
+    title: post.metaTitle ?? `${post.title} | Autophagy FastTrack`,
+    description: post.metaDescription ?? post.excerpt,
+  }
+}
+
+export function getRelatedPosts(post, limit = 3) {
+  const explicit = (post.related ?? []).map(getPostBySlug).filter(Boolean)
+  if (explicit.length >= limit) return explicit.slice(0, limit)
+  const fill = blogPosts.filter((p) => p.slug !== post.slug && !explicit.includes(p))
+  return [...explicit, ...fill].slice(0, limit)
 }

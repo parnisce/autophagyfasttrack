@@ -1,0 +1,30 @@
+.section-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.section-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius-full);
+  background: var(--gradient);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.section-cta-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.section-cta-link svg {
+  width: 18px;
+  height: 18px;
+}
+.hero-intro-grid > .section-cta { grid-column: 1 / -1; }

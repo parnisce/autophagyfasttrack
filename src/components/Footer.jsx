@@ -3,19 +3,20 @@ import './Footer.css'
 
 const footerLinks = {
   app: [
-    { label: 'Fasting Tracker', href: '/#features' },
+    { label: 'Fasting Tracker', to: '/features' },
     { label: 'Download App', href: '/#download' },
     { label: 'Autophagy Calculator', to: '/autophagy-calculator' },
     { label: 'Fasting Schedule Generator', to: '/fasting-schedule-generator' },
   ],
   explore: [
-    { label: 'App Features', href: '/#features' },
-    { label: 'App Preview', href: '/#preview' },
-    { label: 'Why Us', href: '/#why-us' },
+    { label: 'About Us', to: '/about-us' },
+    { label: 'Features', to: '/features' },
+    { label: 'How It Works', to: '/how-it-works' },
     { label: 'Blog', to: '/blog' },
+    { label: 'Complete App Info', to: '/autophagy-fasttrack-info' },
   ],
   support: [
-    { label: 'FAQ', href: '/#faq' },
+    { label: 'FAQ', to: '/faq' },
     { label: 'Contact Us', to: '/contact-us' },
     { label: 'Privacy Policy', to: '/privacy-policy' },
     { label: 'Terms & Conditions', to: '/terms-and-conditions' },

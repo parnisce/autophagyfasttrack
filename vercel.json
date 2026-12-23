@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!assets/|images/|sitemap\\.xml|robots\\.txt|llms\\.txt).*)",
       "destination": "/index.html"
     }
   ],
@@ -17,6 +17,15 @@
     },
     {
       "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
       "headers": [
         {
           "key": "Content-Type",

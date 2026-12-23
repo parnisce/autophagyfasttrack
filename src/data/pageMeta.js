@@ -21,13 +21,49 @@ export const pageMeta = {
     path: '/blog',
     title: 'Fasting & Autophagy Blog | Autophagy FastTrack',
     description:
-      'Science-backed guides on autophagy timing, fasting schedules, and tips to fast smarter with Autophagy FastTrack.',
+      'Guides on autophagy, intermittent fasting schedules, hydration, breaking a fast and fasting safety, written to help you fast smarter and safer.',
+    image: '/images/og/blog.jpg',
+  },
+  about: {
+    path: '/about-us',
+    title: 'About Autophagy FastTrack | Fasting & Autophagy App',
+    description:
+      'Meet Autophagy FastTrack, the fasting tracker built around autophagy. Learn our mission, how we treat the science, and who makes the app.',
+    image: '/images/og/about-us.jpg',
+  },
+  features: {
+    path: '/features',
+    title: 'Features: Fasting Timer, Autophagy Calculator & AI Coach',
+    description:
+      'Explore every Autophagy FastTrack feature: live fasting timer, autophagy calculator, schedules, weight, BMI and water tracking, reminders and Sarah, your AI coach.',
+    image: '/images/og/features.jpg',
+  },
+  howItWorks: {
+    path: '/how-it-works',
+    title: 'How It Works: Track Fasting & Estimate Autophagy',
+    description:
+      'See how Autophagy FastTrack works in five steps: enter your details, get a suggested schedule, start your fast and follow the four-stage timer.',
+    image: '/images/og/how-it-works.jpg',
+  },
+  faq: {
+    path: '/faq',
+    title: 'FAQ: Autophagy, Fasting, Premium & Privacy Answers',
+    description:
+      'Answers to common questions about Autophagy FastTrack: getting started, the timer and calculator, Premium, Sarah the AI coach, privacy and fasting safety.',
+    image: '/images/og/faq.jpg',
+  },
+  aiInfo: {
+    path: '/autophagy-fasttrack-info',
+    title: 'Autophagy FastTrack: Complete Facts, Features & Pricing',
+    description:
+      'Everything about Autophagy FastTrack in one page: what the app does, features, free vs Premium, platforms, how autophagy is estimated, safety and contact details.',
+    image: '/images/og/ai-info.jpg',
   },
   contact: {
     path: '/contact-us',
-    title: 'Contact Us | Autophagy Tools Support',
+    title: 'Contact Us | Autophagy FastTrack Support',
     description:
-      'Questions about Autophagy FastTrack? Contact Autophagy Tools support by email or phone — we are happy to help.',
+      'Questions about Autophagy FastTrack, your subscription or your data? Email our support team and we will be happy to help.',
   },
   privacy: {
     path: '/privacy-policy',
@@ -39,7 +75,7 @@ export const pageMeta = {
     path: '/terms-and-conditions',
     title: 'Terms & Conditions | Autophagy Tools',
     description:
-      'Terms governing use of the Autophagy FastTrack website and app operated by Autophagy Tools.',
+      'Terms for using the Autophagy FastTrack app and website: health and safety, subscriptions and free trials, invite rewards, refunds and your account.',
   },
 }
 

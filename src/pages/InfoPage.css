@@ -1,0 +1,58 @@
+.info-page .legal-content {
+  max-width: 880px;
+}
+
+.info-section + .info-section {
+  margin-top: 8px;
+}
+
+.info-steps {
+  padding-left: 1.25rem;
+}
+
+.info-lead {
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+
+.info-links a {
+  display: inline-flex;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--card-border, rgba(128, 128, 128, 0.35));
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.breadcrumbs {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 0 0;
+  font-size: 0.875rem;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumbs li + li::before {
+  content: '/';
+  margin-right: 6px;
+  opacity: 0.5;
+}
+
+.breadcrumbs a {
+  text-decoration: underline;
+}

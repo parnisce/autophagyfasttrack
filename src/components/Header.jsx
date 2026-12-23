@@ -5,11 +5,11 @@ import './Header.css'
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/#about' },
-  { label: 'Features', href: '/#features' },
-  { label: 'How It Works', href: '/#preview' },
+  { label: 'About Us', href: '/about-us' },
+  { label: 'Features', href: '/features' },
+  { label: 'How It Works', href: '/how-it-works' },
   { label: 'Why Us', href: '/#why-us' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'FAQ', href: '/faq' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact Us', href: '/contact-us' },
 ]

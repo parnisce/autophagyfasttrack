@@ -1,4 +1,5 @@
 import ScrollReveal, { ScrollRevealText } from './ScrollReveal'
+import SectionCta from './SectionCta'
 import './AppPreview.css'
 
 const previews = [
@@ -40,12 +41,12 @@ const previews = [
   },
 ]
 
-export default function AppPreview() {
+export default function AppPreview({ showMoreLink = false }) {
   return (
     <section id="preview" className="app-preview section-dark">
       <div className="container">
         <ScrollReveal className="section-header">
-          <span className="section-label">App Preview</span>
+          <span className="section-label">How It Works</span>
         </ScrollReveal>
         <ScrollRevealText
           text="See the Difference. Feel the Change."
@@ -85,6 +86,8 @@ export default function AppPreview() {
             </ScrollReveal>
           ))}
         </div>
+
+        {showMoreLink && <SectionCta to="/how-it-works">See how it works step by step</SectionCta>}
       </div>
     </section>
   )
