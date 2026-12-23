@@ -109,15 +109,17 @@ function applyHead(html, { title, description, path, image, type = 'website', js
   return next
 }
 
+// Pages are written as <path>.html (not <path>/index.html). Cloudflare Pages and Vercel
+// (cleanUrls) then serve /features directly with a 200, matching the canonical URL and the
+// sitemap, instead of 308-redirecting to /features/.
 function writeRoute(path, html) {
   if (path === '/') {
     writeFileSync(join(distDir, 'index.html'), html)
     return join(distDir, 'index.html')
   }
 
-  const outDir = join(distDir, path.replace(/^\//, ''))
-  mkdirSync(outDir, { recursive: true })
-  const outFile = join(outDir, 'index.html')
+  const outFile = join(distDir, `${path.replace(/^\//, '')}.html`)
+  mkdirSync(dirname(outFile), { recursive: true })
   writeFileSync(outFile, html)
   return outFile
 }
