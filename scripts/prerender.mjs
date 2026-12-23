@@ -142,7 +142,12 @@ for (const route of routes) {
   html = replaceMetaByAttr(html, 'name', 'description', 'This page could not be found.')
   html = replaceMetaByAttr(html, 'name', 'robots', 'noindex, nofollow')
   html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/i, '')
-  html = injectBody(html, '<h1>Page not found</h1><p>Sorry, we could not find that page. Try the links above.</p>')
+  html = injectBody(html, '<h1>Page not found</h1><p>Sorry, we could not find that page. Redirecting to the <a href="/">homepage</a>.</p>')
+  // Visitors are sent to the homepage; the HTTP status stays 404 for crawlers.
+  html = html.replace(
+    '</head>',
+    '    <meta http-equiv="refresh" content="0;url=/" />\n    <script>location.replace("/")</script>\n  </head>',
+  )
   writeFileSync(join(distDir, '404.html'), html)
   console.log('wrote 404.html')
 }
