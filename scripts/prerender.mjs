@@ -134,4 +134,17 @@ for (const route of routes) {
   console.log(`prerendered ${route.path} -> ${outFile}`)
 }
 
+// 404.html: served with a real 404 status for unknown URLs (hosts use it automatically),
+// so old or mistyped URLs are not treated as soft 404s of the homepage.
+{
+  let html = template
+  html = replaceTitle(html, 'Page not found | Autophagy FastTrack')
+  html = replaceMetaByAttr(html, 'name', 'description', 'This page could not be found.')
+  html = replaceMetaByAttr(html, 'name', 'robots', 'noindex, nofollow')
+  html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/i, '')
+  html = injectBody(html, '<h1>Page not found</h1><p>Sorry, we could not find that page. Try the links above.</p>')
+  writeFileSync(join(distDir, '404.html'), html)
+  console.log('wrote 404.html')
+}
+
 console.log(`Prerendered ${routes.length} routes with page-specific meta + JSON-LD.`)
