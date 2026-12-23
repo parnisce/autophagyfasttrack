@@ -10,10 +10,9 @@
 
 @media (min-width: 901px) {
   .hero {
-    height: 100dvh;
+    --hero-phones-h: clamp(420px, 54vh, 680px);
     min-height: 100dvh;
-    max-height: 100dvh;
-    padding: 112px 24px 0;
+    padding: 112px 24px calc(var(--hero-phones-h) - 40px);
     justify-content: flex-start;
     box-sizing: border-box;
     overflow: hidden;
@@ -137,6 +136,7 @@
 @media (min-width: 901px) {
   .hero-content {
     margin-bottom: 0;
+    z-index: 4;
     padding-top: clamp(24px, 4vh, 40px);
   }
 
@@ -231,7 +231,7 @@
     bottom: 0;
     width: 100%;
     max-width: none;
-    height: clamp(420px, 54vh, 680px);
+    height: var(--hero-phones-h);
     margin: 0;
     align-items: flex-start;
     animation: heroPhoneEnter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
