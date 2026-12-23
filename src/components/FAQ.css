@@ -95,3 +95,16 @@
     font-size: 0.875rem;
   }
 }
+
+.faq-group {
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+
+.faq-group-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 14px;
+  padding-left: 4px;
+}

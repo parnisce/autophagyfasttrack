@@ -106,3 +106,33 @@
     padding: 28px 22px;
   }
 }
+
+/* Tables (privacy policy) */
+.legal-table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 24px;
+}
+
+.legal-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.legal-content th,
+.legal-content td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--card-border, rgba(128, 128, 128, 0.25));
+  line-height: 1.6;
+}
+
+.legal-content th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.legal-note {
+  font-weight: 600;
+}
