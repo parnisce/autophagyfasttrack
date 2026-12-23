@@ -48,8 +48,8 @@ export default function BlogPostPage() {
             src={post.image}
             alt={post.imageAlt}
             className="blog-post-hero-image"
-            width="1200"
-            height="630"
+            width="1600"
+            height="1000"
             fetchPriority="high"
           />
 

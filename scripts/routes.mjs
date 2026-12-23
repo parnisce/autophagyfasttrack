@@ -58,7 +58,7 @@ function postHtml(post) {
     .join('')
   return (
     `<article><h1>${esc(post.title)}</h1><p>${esc(post.date)} · ${esc(post.readTime)} · ${esc(post.tag)}</p>` +
-    `<img src="${esc(post.image)}" alt="${esc(post.imageAlt)}" width="1200" height="630" />${body}</article>`
+    `<img src="${esc(post.image)}" alt="${esc(post.imageAlt)}" width="1600" height="1000" />${body}</article>`
   )
 }
 
