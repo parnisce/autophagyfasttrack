@@ -248,7 +248,7 @@ export function blogPostSchema(post, meta) {
       '@id': `${url}#article`,
       headline: meta.title,
       description: meta.description,
-      image: [absoluteUrl(post.image)],
+      image: [absoluteUrl(post.ogImage ?? post.image), absoluteUrl(post.image)],
       datePublished: published,
       dateModified: published,
       author: {

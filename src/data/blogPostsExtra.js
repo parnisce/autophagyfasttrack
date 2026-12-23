@@ -10,7 +10,7 @@ export const extraPosts = [
     excerpt:
       'Autophagy is your cells’ built-in recycling system. Learn what it is, why it won Nobel recognition, and what fasting may have to do with it.',
     image: '/images/blog/what-is-autophagy-a-beginners-guide.jpg',
-    imageAlt: 'Illustration of a cell recycling its components, representing autophagy',
+    imageAlt: 'What Is Autophagy? A Beginner’s Guide to Cellular Renewal (Autophagy FastTrack blog cover)',
     readTime: '6 min read',
     date: 'October 6, 2026',
     related: ['when-does-autophagy-actually-start', 'autophagy-vs-ketosis-whats-the-difference', 'how-to-do-a-24-hour-fast-safely'],
@@ -56,7 +56,7 @@ export const extraPosts = [
     excerpt:
       'The 16:8 method means fasting for 16 hours and eating within 8. See sample schedules, what to drink, and how to ease in without feeling miserable.',
     image: '/images/blog/16-8-intermittent-fasting-beginners-guide.jpg',
-    imageAlt: 'Clock showing a 16 hour fasting window and 8 hour eating window',
+    imageAlt: '16:8 Intermittent Fasting: A Practical Guide for Beginners (Autophagy FastTrack blog cover)',
     readTime: '6 min read',
     date: 'October 13, 2026',
     related: ['12-12-vs-16-8-vs-20-4-which-schedule', '5-ways-to-beat-fasting-cravings', 'what-to-eat-when-breaking-a-fast'],
@@ -100,7 +100,7 @@ export const extraPosts = [
     excerpt:
       'Your first meal after a fast sets the tone for the day. Learn which foods are gentle, what to limit, and how to avoid feeling bloated or sluggish.',
     image: '/images/blog/what-to-eat-when-breaking-a-fast.jpg',
-    imageAlt: 'Balanced plate with protein, vegetables and healthy fats for breaking a fast',
+    imageAlt: 'What to Eat When Breaking a Fast (and What to Avoid) (Autophagy FastTrack blog cover)',
     readTime: '5 min read',
     date: 'October 20, 2026',
     related: ['16-8-intermittent-fasting-beginners-guide', 'how-to-do-a-24-hour-fast-safely', 'hydration-and-electrolytes-while-fasting'],
@@ -144,7 +144,7 @@ export const extraPosts = [
     excerpt:
       'Black coffee is a fasting favourite, but does it break your fast? Here is what counts, what does not, and when to skip the caffeine.',
     image: '/images/blog/can-you-drink-coffee-while-fasting.jpg',
-    imageAlt: 'Cup of black coffee next to a clock for a fasting window',
+    imageAlt: 'Can You Drink Coffee While Fasting? What to Know (Autophagy FastTrack blog cover)',
     readTime: '5 min read',
     date: 'October 27, 2026',
     related: ['5-ways-to-beat-fasting-cravings', 'hydration-and-electrolytes-while-fasting', 'fasting-headaches-dizziness-and-fatigue'],
@@ -187,7 +187,7 @@ export const extraPosts = [
     excerpt:
       'Autophagy and ketosis are often mentioned together, but they are not the same thing. Here is how each works and how they overlap during a fast.',
     image: '/images/blog/autophagy-vs-ketosis-whats-the-difference.jpg',
-    imageAlt: 'Two overlapping circles comparing autophagy and ketosis',
+    imageAlt: 'Autophagy vs Ketosis: What’s the Difference? (Autophagy FastTrack blog cover)',
     readTime: '5 min read',
     date: 'November 3, 2026',
     related: ['what-is-autophagy-a-beginners-guide', 'when-does-autophagy-actually-start', 'how-to-do-a-24-hour-fast-safely'],
@@ -230,7 +230,7 @@ export const extraPosts = [
     excerpt:
       'A 24-hour fast is a step up from daily intermittent fasting. Follow this safe, practical plan for preparing, getting through the day and breaking the fast.',
     image: '/images/blog/how-to-do-a-24-hour-fast-safely.jpg',
-    imageAlt: 'Calendar and clock illustrating a 24 hour fast from dinner to dinner',
+    imageAlt: 'How to Do a 24-Hour Fast Safely: Step-by-Step (Autophagy FastTrack blog cover)',
     readTime: '7 min read',
     date: 'November 10, 2026',
     related: ['16-8-intermittent-fasting-beginners-guide', 'hydration-and-electrolytes-while-fasting', 'who-should-not-fast'],
@@ -274,7 +274,7 @@ export const extraPosts = [
     excerpt:
       'Staying hydrated is the single easiest way to feel better during a fast. Learn how much to drink and when electrolytes such as sodium and magnesium matter.',
     image: '/images/blog/hydration-and-electrolytes-while-fasting.jpg',
-    imageAlt: 'Glass of water with droplets representing hydration while fasting',
+    imageAlt: 'Hydration and Electrolytes While Fasting: A Simple Guide (Autophagy FastTrack blog cover)',
     readTime: '5 min read',
     date: 'November 17, 2026',
     related: ['fasting-headaches-dizziness-and-fatigue', 'can-you-drink-coffee-while-fasting', 'how-to-do-a-24-hour-fast-safely'],
@@ -319,7 +319,7 @@ export const extraPosts = [
     excerpt:
       'Fasting is not safe for everyone. Learn who should avoid it or speak to a doctor first, and the warning signs that mean you should stop.',
     image: '/images/blog/who-should-not-fast.jpg',
-    imageAlt: 'Caution sign and checklist for fasting safety',
+    imageAlt: 'Who Should Not Fast? Safety Guide Before You Start (Autophagy FastTrack blog cover)',
     readTime: '5 min read',
     date: 'November 24, 2026',
     related: ['what-is-autophagy-a-beginners-guide', 'fasting-headaches-dizziness-and-fatigue', 'extended-fasting-36-48-72-hours-risks'],
@@ -364,7 +364,7 @@ export const extraPosts = [
     excerpt:
       'Feeling off while fasting is common, especially at first. Find out the usual causes of fasting headaches and tiredness, and what helps.',
     image: '/images/blog/fasting-headaches-dizziness-and-fatigue.jpg',
-    imageAlt: 'Person resting with a glass of water while dealing with fasting fatigue',
+    imageAlt: 'Fasting Headaches, Dizziness and Fatigue: Causes and Fixes (Autophagy FastTrack blog cover)',
     readTime: '5 min read',
     date: 'December 1, 2026',
     related: ['hydration-and-electrolytes-while-fasting', 'who-should-not-fast', 'can-you-drink-coffee-while-fasting'],
@@ -409,7 +409,7 @@ export const extraPosts = [
     excerpt:
       'Longer fasts are popular online, but they carry real risks. Understand what happens at 36, 48 and 72 hours and why medical supervision matters.',
     image: '/images/blog/extended-fasting-36-48-72-hours-risks.jpg',
-    imageAlt: 'Timeline from 36 to 72 hours of extended fasting with caution markers',
+    imageAlt: 'Extended Fasting: What 36, 48 and 72 Hours Really Involve (Autophagy FastTrack blog cover)',
     readTime: '6 min read',
     date: 'December 8, 2026',
     related: ['how-to-do-a-24-hour-fast-safely', 'who-should-not-fast', 'autophagy-vs-ketosis-whats-the-difference'],
@@ -453,7 +453,7 @@ export const extraPosts = [
     excerpt:
       'The scale only tells part of the story. Learn which fasting metrics are worth tracking, how often to check them, and how to stay consistent.',
     image: '/images/blog/how-to-track-your-fasting-progress.jpg',
-    imageAlt: 'Dashboard showing fasting streaks, weight trend and water intake',
+    imageAlt: 'How to Track Your Fasting Progress (Beyond the Scale) (Autophagy FastTrack blog cover)',
     readTime: '5 min read',
     date: 'December 14, 2026',
     related: ['16-8-intermittent-fasting-beginners-guide', 'hydration-and-electrolytes-while-fasting', 'exercise-while-fasting-best-timing'],
@@ -497,7 +497,7 @@ export const extraPosts = [
     excerpt:
       'Can you work out on an empty stomach? Learn which workouts suit fasted training, when to schedule them and when to eat first.',
     image: '/images/blog/exercise-while-fasting-best-timing.jpg',
-    imageAlt: 'Runner jogging at sunrise representing exercise during a fasting window',
+    imageAlt: 'Exercise While Fasting: Best Timing and What to Avoid (Autophagy FastTrack blog cover)',
     readTime: '5 min read',
     date: 'December 21, 2026',
     related: ['hydration-and-electrolytes-while-fasting', 'how-to-track-your-fasting-progress', 'fasting-headaches-dizziness-and-fatigue'],
