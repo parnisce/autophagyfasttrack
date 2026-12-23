@@ -3,7 +3,7 @@ import './HeroIntro.css'
 
 export default function HeroIntro() {
   return (
-    <section className="hero-intro section-dark">
+    <section id="about" className="hero-intro section-dark">
       <div className="container hero-intro-grid">
         <ScrollReveal as="article" className="intro-card" delay={0}>
           <h2>What does &ldquo;Autophagy&rdquo; mean?</h2>

@@ -4,11 +4,14 @@ import { useTheme } from '../context/ThemeContext'
 import './Header.css'
 
 const navLinks = [
-  { label: 'App Features', href: '/#features' },
-  { label: 'App Preview', href: '/#preview' },
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/#about' },
+  { label: 'Features', href: '/#features' },
+  { label: 'How It Works', href: '/#preview' },
   { label: 'Why Us', href: '/#why-us' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Contact Us', href: '/contact-us' },
 ]
 
 function ThemeToggle() {
