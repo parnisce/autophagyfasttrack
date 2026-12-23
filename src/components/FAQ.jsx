@@ -3,6 +3,8 @@ import ScrollReveal, { ScrollRevealGroup, ScrollRevealText } from './ScrollRevea
 import { faqs } from '../data/faqs'
 import './FAQ.css'
 
+const categories = [...new Set(faqs.map((item) => item.category))]
+
 export default function FAQ() {
   const [open, setOpen] = useState(null)
 
@@ -18,30 +20,37 @@ export default function FAQ() {
         />
         <ScrollReveal className="faq-header" delay={100}>
           <p className="section-subtitle">
-            Common questions about autophagy, fasting, and how the app works.
+            Answers about autophagy, fasting, Premium, privacy and how the app works.
           </p>
         </ScrollReveal>
 
-        <ScrollRevealGroup className="faq-list" stagger={70}>
-          {faqs.map((item, i) => (
-            <div key={item.q} className={`faq-item scroll-reveal-item ${open === i ? 'open' : ''}`}>
-              <button
-                type="button"
-                className="faq-question"
-                onClick={() => setOpen(open === i ? null : i)}
-                aria-expanded={open === i}
-              >
-                {item.q}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
-              </button>
-              <div className="faq-answer">
-                <p>{item.a}</p>
-              </div>
-            </div>
-          ))}
-        </ScrollRevealGroup>
+        {categories.map((category) => (
+          <div key={category} className="faq-group">
+            <h3 className="faq-group-title">{category}</h3>
+            <ScrollRevealGroup className="faq-list" stagger={70}>
+              {faqs
+                .filter((item) => item.category === category)
+                .map((item) => (
+                  <div key={item.q} className={`faq-item scroll-reveal-item ${open === item.q ? 'open' : ''}`}>
+                    <button
+                      type="button"
+                      className="faq-question"
+                      onClick={() => setOpen(open === item.q ? null : item.q)}
+                      aria-expanded={open === item.q}
+                    >
+                      {item.q}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </button>
+                    <div className="faq-answer">
+                      <p>{item.a}</p>
+                    </div>
+                  </div>
+                ))}
+            </ScrollRevealGroup>
+          </div>
+        ))}
       </div>
     </section>
   )
