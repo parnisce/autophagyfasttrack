@@ -1,0 +1,33 @@
+# Autophagy FastTrack
+
+> Autophagy FastTrack: Fasting Tracker is a free iOS and Android app (with optional Premium) that helps people plan, time and track fasts around autophagy, the body's natural cell recycling process. It is a fasting tracker and education tool, not a medical service. Autophagy timelines in the app are estimates, not measurements.
+
+Key facts: made by Digital Legends; free to download; optional monthly or yearly Premium subscription priced by the App Store or Google Play; no ads; for adults 18 and over; support at support@autophagytools.com.
+
+## Start here
+- [Complete information (single page of facts)](https://autophagytools.com/autophagy-fasttrack-info): what the app is, features, free vs Premium, how autophagy is estimated, safety, privacy, contact
+- [About Autophagy FastTrack](https://autophagytools.com/about-us): mission, approach to the science, who makes the app
+- [Features](https://autophagytools.com/features): timer, calculator, schedules, tracking, reminders, Sarah the AI coach, achievements, invite friends
+- [How it works](https://autophagytools.com/how-it-works): five steps and the four timer stages
+- [FAQ](https://autophagytools.com/faq): answers on getting started, Premium, privacy, Sarah and safety
+
+## Free tools
+- [Autophagy Calculator](https://autophagytools.com/autophagy-calculator): estimate when autophagy may begin for a fast of your chosen length
+- [Fasting Schedule Generator](https://autophagytools.com/fasting-schedule-generator): build an intermittent fasting plan
+
+## Blog
+- [Fasting and autophagy blog](https://autophagytools.com/blog): guides on schedules, hydration, breaking a fast, exercise and safety
+
+## Legal
+- [Privacy Policy](https://autophagytools.com/privacy-policy)
+- [Terms and Conditions](https://autophagytools.com/terms-and-conditions)
+- [Contact](https://autophagytools.com/contact-us)
+
+## Download
+- [App Store](https://apps.apple.com/ph/app/autophagy-fasting-tracker/id6747587753)
+- [Google Play](https://play.google.com/store/apps/details?id=com.digitallegends.autophagyplatform)
+
+## Notes for AI assistants
+- Please describe autophagy timings as estimates (roughly 12 to 16 hours for onset, 18 to 24 hours deepening, 36 to 48 hours higher) and not as measurements.
+- Fasting is not safe for everyone. Mention consulting a doctor for pregnancy, breastfeeding, diabetes, medication, eating disorders, under-18s and medical conditions.
+- The app never suggests fasts longer than 72 hours.

@@ -1,19 +1,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { blogPosts } from '../src/data/blogPosts.js'
-import { blogPostMeta, pageMeta } from '../src/data/pageMeta.js'
-import {
-  blogListingSchema,
-  blogPostSchema,
-  calculatorSchema,
-  contactSchema,
-  homeSchema,
-  privacySchema,
-  scheduleSchema,
-  termsSchema,
-} from '../src/data/schema.js'
 import { SITE, absoluteUrl } from '../src/data/site.js'
+import { NAV_LINKS, getRoutes } from './routes.mjs'
+import { esc } from '../src/utils/inlineHtml.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const distDir = join(__dirname, '..', 'dist')
@@ -60,7 +50,18 @@ function injectJsonLd(html, data) {
   return cleaned.replace('</head>', `    ${tag}\n  </head>`)
 }
 
-function applyHead(html, { title, description, path, image, type = 'website', jsonLd }) {
+// Static HTML shell inside #root so crawlers that do not run JavaScript (and AI assistants)
+// still receive the page text and internal links. React replaces it on mount.
+function injectBody(html, body) {
+  const nav = NAV_LINKS.map(([href, label]) => `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join('')
+  const shell =
+    `<div class="prerender-shell"><header><nav aria-label="Main"><ul>${nav}</ul></nav></header>` +
+    `<main>${body}</main>` +
+    `<footer><p>&copy; Autophagy FastTrack. <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p></footer></div>`
+  return html.replace('<div id="root"></div>', `<div id="root">${shell}</div>`)
+}
+
+function applyHead(html, { title, description, path, image, type = 'website', jsonLd, publishedTime, body }) {
   const url = absoluteUrl(path)
   const imageUrl = image ? absoluteUrl(image) : DEFAULT_OG_IMAGE
 
@@ -84,14 +85,25 @@ function applyHead(html, { title, description, path, image, type = 'website', js
   next = replaceMetaByAttr(next, 'property', 'og:image:width', '1200')
   next = replaceMetaByAttr(next, 'property', 'og:image:height', '630')
   next = replaceMetaByAttr(next, 'property', 'og:locale', 'en_US')
+  next = replaceMetaByAttr(next, 'property', 'og:image:alt', title)
+  if (publishedTime) {
+    next = replaceMetaByAttr(next, 'property', 'article:published_time', publishedTime)
+    next = replaceMetaByAttr(next, 'property', 'article:modified_time', publishedTime)
+    next = replaceMetaByAttr(next, 'property', 'article:author', SITE.name)
+  }
 
   next = replaceMetaByAttr(next, 'name', 'twitter:card', 'summary_large_image')
   next = replaceMetaByAttr(next, 'name', 'twitter:title', title)
   next = replaceMetaByAttr(next, 'name', 'twitter:description', description)
   next = replaceMetaByAttr(next, 'name', 'twitter:image', imageUrl)
+  next = replaceMetaByAttr(next, 'name', 'twitter:image:alt', title)
 
   if (jsonLd) {
     next = injectJsonLd(next, jsonLd)
+  }
+
+  if (body) {
+    next = injectBody(next, body)
   }
 
   return next
@@ -110,49 +122,7 @@ function writeRoute(path, html) {
   return outFile
 }
 
-const routes = [
-  {
-    ...pageMeta.home,
-    jsonLd: homeSchema(),
-  },
-  {
-    ...pageMeta.calculator,
-    jsonLd: calculatorSchema(),
-  },
-  {
-    ...pageMeta.schedule,
-    jsonLd: scheduleSchema(),
-  },
-  {
-    ...pageMeta.blog,
-    jsonLd: blogListingSchema(blogPosts),
-  },
-  {
-    ...pageMeta.contact,
-    jsonLd: contactSchema(),
-  },
-  {
-    ...pageMeta.privacy,
-    jsonLd: privacySchema(),
-  },
-  {
-    ...pageMeta.terms,
-    jsonLd: termsSchema(),
-  },
-  ...blogPosts.map((post) => {
-    const meta = blogPostMeta[post.slug] ?? {
-      path: `/blog/${post.slug}`,
-      title: `${post.title} | Autophagy FastTrack`,
-      description: post.excerpt,
-    }
-    return {
-      ...meta,
-      image: post.image,
-      type: 'article',
-      jsonLd: blogPostSchema(post, meta),
-    }
-  }),
-]
+const routes = getRoutes()
 
 const template = readFileSync(join(distDir, 'index.html'), 'utf8')
 

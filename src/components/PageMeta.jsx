@@ -32,6 +32,7 @@ export default function PageMeta({
   image,
   type = 'website',
   noindex = false,
+  publishedTime,
 }) {
   useEffect(() => {
     const url = absoluteUrl(path)
@@ -66,11 +67,19 @@ export default function PageMeta({
     upsertMeta('property', 'og:image:width', '1200')
     upsertMeta('property', 'og:image:height', '630')
     upsertMeta('property', 'og:locale', 'en_US')
+    upsertMeta('property', 'og:image:alt', title)
+    if (publishedTime) {
+      const iso = new Date(publishedTime).toISOString()
+      upsertMeta('property', 'article:published_time', iso)
+      upsertMeta('property', 'article:modified_time', iso)
+      upsertMeta('property', 'article:author', SITE.name)
+    }
 
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', title)
     upsertMeta('name', 'twitter:description', description)
     upsertMeta('name', 'twitter:image', imageUrl)
+    upsertMeta('name', 'twitter:image:alt', title)
 
     return () => {
       document.title = previousTitle
@@ -97,7 +106,7 @@ export default function PageMeta({
         }
       }
     }
-  }, [title, description, path, image, type, noindex])
+  }, [title, description, path, image, type, noindex, publishedTime])
 
   return null
 }

@@ -23,12 +23,12 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <HeroIntro />
+        <HeroIntro showMoreLink />
         <TimelineTracker />
-        <AppFeatures />
-        <AppPreview />
+        <AppFeatures showMoreLink />
+        <AppPreview showMoreLink />
         <WhyUs />
-        <FAQ />
+        <FAQ onlyCategories={['Getting started']} showAllLink />
         <Blog />
         <Testimonials />
         <DownloadCTA />

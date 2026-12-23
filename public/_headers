@@ -5,3 +5,7 @@
 /robots.txt
   Content-Type: text/plain; charset=utf-8
   X-Content-Type-Options: nosniff
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff

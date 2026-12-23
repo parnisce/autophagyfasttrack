@@ -1,5 +1,6 @@
 import { faqs } from './faqs.js'
 import { pageMeta } from './pageMeta.js'
+import { featureItems, howItWorksSections } from './pagesContent.js'
 import { SITE, SITE_URL, absoluteUrl } from './site.js'
 
 function orgNode() {
@@ -14,13 +15,11 @@ function orgNode() {
       url: SITE.logo,
     },
     email: SITE.email,
-    telephone: SITE.telephone,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: SITE.address.locality,
-      addressRegion: SITE.address.region,
-      postalCode: SITE.address.postalCode,
-      addressCountry: SITE.address.country,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: SITE.email,
+      availableLanguage: 'English',
     },
     sameAs: SITE.sameAs,
   }
@@ -113,7 +112,9 @@ export function homeSchema() {
       '@type': 'FAQPage',
       '@id': `${SITE_URL}/#faq`,
       url: `${SITE_URL}/#faq`,
-      mainEntity: faqs.map((item) => ({
+      mainEntity: faqs
+        .filter((item) => item.category === 'Getting started')
+        .map((item) => ({
         '@type': 'Question',
         name: item.q,
         acceptedAnswer: {
@@ -334,4 +335,90 @@ export function termsSchema() {
       { name: 'Terms & Conditions', url: absoluteUrl(path) },
     ]),
   ])
+}
+
+function faqNode(path, items) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${absoluteUrl(path)}#faq`,
+    url: absoluteUrl(path),
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+    isPartOf: { '@id': `${absoluteUrl(path)}#webpage` },
+  }
+}
+
+function pageGraph(key, path, extra = [], pageType = 'WebPage') {
+  const meta = pageMeta[key]
+  return graph([
+    orgNode(),
+    appNode(),
+    websiteNode(),
+    {
+      ...webPageNode({ path, name: meta.title, description: meta.description, type: pageType }),
+      primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(meta.image) },
+      breadcrumb: { '@id': `${absoluteUrl(path)}#breadcrumb` },
+    },
+    ...extra,
+    breadcrumbNode([
+      { name: 'Home', url: absoluteUrl('/') },
+      { name: meta.title.split(':')[0].split('|')[0].trim(), url: absoluteUrl(path) },
+    ]),
+  ])
+}
+
+export function aboutSchema() {
+  return pageGraph('about', '/about-us', [], 'AboutPage')
+}
+
+export function featuresSchema() {
+  const path = '/features'
+  return pageGraph('features', path, [
+    {
+      '@type': 'ItemList',
+      '@id': `${absoluteUrl(path)}#features`,
+      name: 'Autophagy FastTrack features',
+      numberOfItems: featureItems.length,
+      itemListElement: featureItems.map((f, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: f.title,
+        description: f.description,
+      })),
+    },
+  ])
+}
+
+export function howItWorksSchema() {
+  const path = '/how-it-works'
+  const steps = howItWorksSections[0].steps
+  return pageGraph('howItWorks', path, [
+    {
+      '@type': 'HowTo',
+      '@id': `${absoluteUrl(path)}#howto`,
+      name: 'How to track a fast and estimate autophagy with Autophagy FastTrack',
+      description: pageMeta.howItWorks.description,
+      image: absoluteUrl(pageMeta.howItWorks.image),
+      step: steps.map((step, i) => ({
+        '@type': 'HowToStep',
+        position: i + 1,
+        name: step.name,
+        text: step.text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'),
+        url: `${absoluteUrl(path)}#steps`,
+      })),
+    },
+  ])
+}
+
+export function faqPageSchema() {
+  const path = '/faq'
+  return pageGraph('faq', path, [faqNode(path, faqs)])
+}
+
+export function aiInfoSchema() {
+  const path = '/autophagy-fasttrack-info'
+  return pageGraph('aiInfo', path, [faqNode(path, faqs)])
 }

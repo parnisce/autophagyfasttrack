@@ -1,18 +1,20 @@
 import { useState } from 'react'
 import ScrollReveal, { ScrollRevealGroup, ScrollRevealText } from './ScrollReveal'
 import { faqs } from '../data/faqs'
+import SectionCta from './SectionCta'
 import './FAQ.css'
 
-const categories = [...new Set(faqs.map((item) => item.category))]
+const allCategories = [...new Set(faqs.map((item) => item.category))]
 
-export default function FAQ() {
+export default function FAQ({ onlyCategories, showAllLink = false, pageHeading = false }) {
   const [open, setOpen] = useState(null)
+  const categories = onlyCategories ?? allCategories
 
   return (
     <section id="faq" className="faq section-dark">
       <div className="container">
         <ScrollReveal className="faq-header">
-          <span className="section-label">Let&apos;s Get You Started</span>
+          <span className="section-label">{pageHeading ? 'FAQ' : "Let's Get You Started"}</span>
         </ScrollReveal>
         <ScrollRevealText
           text="We're Here to Help"
@@ -51,6 +53,10 @@ export default function FAQ() {
             </ScrollRevealGroup>
           </div>
         ))}
+
+        {showAllLink && (
+          <SectionCta to="/faq">More FAQs: Premium, privacy, Sarah and safety</SectionCta>
+        )}
       </div>
     </section>
   )
