@@ -109,15 +109,17 @@ function applyHead(html, { title, description, path, image, type = 'website', js
   return next
 }
 
+// Pages are written as <path>.html (not <path>/index.html). Cloudflare Pages and Vercel
+// (cleanUrls) then serve /features directly with a 200, matching the canonical URL and the
+// sitemap, instead of 308-redirecting to /features/.
 function writeRoute(path, html) {
   if (path === '/') {
     writeFileSync(join(distDir, 'index.html'), html)
     return join(distDir, 'index.html')
   }
 
-  const outDir = join(distDir, path.replace(/^\//, ''))
-  mkdirSync(outDir, { recursive: true })
-  const outFile = join(outDir, 'index.html')
+  const outFile = join(distDir, `${path.replace(/^\//, '')}.html`)
+  mkdirSync(dirname(outFile), { recursive: true })
   writeFileSync(outFile, html)
   return outFile
 }
@@ -130,6 +132,24 @@ for (const route of routes) {
   const html = applyHead(template, route)
   const outFile = writeRoute(route.path, html)
   console.log(`prerendered ${route.path} -> ${outFile}`)
+}
+
+// 404.html: served with a real 404 status for unknown URLs (hosts use it automatically),
+// so old or mistyped URLs are not treated as soft 404s of the homepage.
+{
+  let html = template
+  html = replaceTitle(html, 'Page not found | Autophagy FastTrack')
+  html = replaceMetaByAttr(html, 'name', 'description', 'This page could not be found.')
+  html = replaceMetaByAttr(html, 'name', 'robots', 'noindex, nofollow')
+  html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/i, '')
+  html = injectBody(html, '<h1>Page not found</h1><p>Sorry, we could not find that page. Redirecting to the <a href="/">homepage</a>.</p>')
+  // Visitors are sent to the homepage; the HTTP status stays 404 for crawlers.
+  html = html.replace(
+    '</head>',
+    '    <meta http-equiv="refresh" content="0;url=/" />\n    <script>location.replace("/")</script>\n  </head>',
+  )
+  writeFileSync(join(distDir, '404.html'), html)
+  console.log('wrote 404.html')
 }
 
 console.log(`Prerendered ${routes.length} routes with page-specific meta + JSON-LD.`)

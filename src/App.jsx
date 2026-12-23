@@ -14,6 +14,7 @@ import FeaturesPage from './pages/FeaturesPage'
 import HowItWorksPage from './pages/HowItWorksPage'
 import FaqPage from './pages/FaqPage'
 import AiInfoPage from './pages/AiInfoPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 // Client-side navigation keeps the old scroll position; reset it for new pages.
 function ScrollToTop() {
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/report-audit" element={<ReportAuditPage />} />
         <Route path="/report-audit/" element={<ReportAuditPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   )

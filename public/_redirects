@@ -1,10 +1,16 @@
-# Static SEO files must never fall through to the SPA shell.
+# Static SEO files must never fall through to the app shell.
 /sitemap.xml  /sitemap.xml  200
 /robots.txt   /robots.txt   200
 /llms.txt     /llms.txt     200
 
-# Hashed asset misses should 404 — not return index.html.
-/assets/*     /index.html   404
+# Old sitemap URLs from a previous site: point them at the current sitemap.
+/sitemap_index.xml    /sitemap.xml  301
+/category-sitemap.xml /sitemap.xml  301
+/page-sitemap.xml     /sitemap.xml  301
+/post-sitemap.xml     /sitemap.xml  301
 
-# SPA fallback for client-side routes.
-/*            /index.html   200
+# Client-rendered route that is not prerendered.
+/report-audit   /index.html  200
+/report-audit/  /index.html  200
+
+# Every other page is a prerendered file. Unknown URLs fall through to 404.html (real 404).
