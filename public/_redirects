@@ -9,6 +9,62 @@
 /page-sitemap.xml     /sitemap.xml  301
 /post-sitemap.xml     /sitemap.xml  301
 
+# Old WordPress URLs -> closest current page (301 keeps any links/ranking they earned).
+# Both slash forms listed because the host only normalises URLs that exist.
+/home  /  301
+/home/  /  301
+/help  /faq  301
+/help/  /faq  301
+/unsubscribe_confirmation  /  301
+/unsubscribe_confirmation/  /  301
+/optin_confirmation  /  301
+/optin_confirmation/  /  301
+/autophagy-routine-for-office-workers  /blog/16-8-intermittent-fasting-beginners-guide  301
+/autophagy-routine-for-office-workers/  /blog/16-8-intermittent-fasting-beginners-guide  301
+/when-to-feast-and-when-to-fast  /blog/12-12-vs-16-8-vs-20-4-which-schedule  301
+/when-to-feast-and-when-to-fast/  /blog/12-12-vs-16-8-vs-20-4-which-schedule  301
+/when-to-feast-and-when-to-fast/feed  /blog/12-12-vs-16-8-vs-20-4-which-schedule  301
+/when-to-feast-and-when-to-fast/feed/  /blog/12-12-vs-16-8-vs-20-4-which-schedule  301
+/168-vs-204-fasting-which-works-better-for-autophagy  /blog/12-12-vs-16-8-vs-20-4-which-schedule  301
+/168-vs-204-fasting-which-works-better-for-autophagy/  /blog/12-12-vs-16-8-vs-20-4-which-schedule  301
+/rest-as-a-daily-detox  /blog/what-is-autophagy-a-beginners-guide  301
+/rest-as-a-daily-detox/  /blog/what-is-autophagy-a-beginners-guide  301
+/the-role-of-autophagy-in-weight-loss-and-beyond  /blog/what-is-autophagy-a-beginners-guide  301
+/the-role-of-autophagy-in-weight-loss-and-beyond/  /blog/what-is-autophagy-a-beginners-guide  301
+/living-in-the-autophagy-state  /blog/when-does-autophagy-actually-start  301
+/living-in-the-autophagy-state/  /blog/when-does-autophagy-actually-start  301
+/water-as-your-fasts-best-friend  /blog/hydration-and-electrolytes-while-fasting  301
+/water-as-your-fasts-best-friend/  /blog/hydration-and-electrolytes-while-fasting  301
+/%F0%9F%A5%91-avocado-chia-pudding  /blog/what-to-eat-when-breaking-a-fast  301
+/%F0%9F%A5%91-avocado-chia-pudding/  /blog/what-to-eat-when-breaking-a-fast  301
+/nutrition-around-your-fast  /blog/what-to-eat-when-breaking-a-fast  301
+/nutrition-around-your-fast/  /blog/what-to-eat-when-breaking-a-fast  301
+/what-to-eat-for-maximum-renewal  /blog/what-to-eat-when-breaking-a-fast  301
+/what-to-eat-for-maximum-renewal/  /blog/what-to-eat-when-breaking-a-fast  301
+/combine-rituals-for-maximum-energy  /blog/exercise-while-fasting-best-timing  301
+/combine-rituals-for-maximum-energy/  /blog/exercise-while-fasting-best-timing  301
+/autophagy-tips-for-athletes  /blog/exercise-while-fasting-best-timing  301
+/autophagy-tips-for-athletes/  /blog/exercise-while-fasting-best-timing  301
+/celebrate-progress-prepare-for-growth  /blog/how-to-track-your-fasting-progress  301
+/celebrate-progress-prepare-for-growth/  /blog/how-to-track-your-fasting-progress  301
+/living-fully-in-each-fast  /blog/how-to-do-a-24-hour-fast-safely  301
+/living-fully-in-each-fast/  /blog/how-to-do-a-24-hour-fast-safely  301
+/autophagy-tools-and-apps-fasting  /features  301
+/autophagy-tools-and-apps-fasting/  /features  301
+/autophagy-tools-and-apps-fasting/feed  /features  301
+/autophagy-tools-and-apps-fasting/feed/  /features  301
+/rewiring-your-mind-for-positivity  /blog  301
+/rewiring-your-mind-for-positivity/  /blog  301
+/the-art-of-resting-the-mind  /blog  301
+/the-art-of-resting-the-mind/  /blog  301
+/becoming-the-new-you/feed  /blog  301
+/becoming-the-new-you/feed/  /blog  301
+/comments/feed  /blog  301
+/comments/feed/  /blog  301
+/feed  /blog  301
+/feed/  /blog  301
+/category/*  /blog  301
+
 # Client-rendered route that is not prerendered.
 /report-audit   /index.html  200
 /report-audit/  /index.html  200

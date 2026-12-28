@@ -60,6 +60,271 @@
       "source": "/post-sitemap.xml",
       "destination": "/sitemap.xml",
       "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/help",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/help/",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/unsubscribe_confirmation",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/unsubscribe_confirmation/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/optin_confirmation",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/optin_confirmation/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/autophagy-routine-for-office-workers",
+      "destination": "/blog/16-8-intermittent-fasting-beginners-guide",
+      "permanent": true
+    },
+    {
+      "source": "/autophagy-routine-for-office-workers/",
+      "destination": "/blog/16-8-intermittent-fasting-beginners-guide",
+      "permanent": true
+    },
+    {
+      "source": "/when-to-feast-and-when-to-fast",
+      "destination": "/blog/12-12-vs-16-8-vs-20-4-which-schedule",
+      "permanent": true
+    },
+    {
+      "source": "/when-to-feast-and-when-to-fast/",
+      "destination": "/blog/12-12-vs-16-8-vs-20-4-which-schedule",
+      "permanent": true
+    },
+    {
+      "source": "/when-to-feast-and-when-to-fast/feed",
+      "destination": "/blog/12-12-vs-16-8-vs-20-4-which-schedule",
+      "permanent": true
+    },
+    {
+      "source": "/when-to-feast-and-when-to-fast/feed/",
+      "destination": "/blog/12-12-vs-16-8-vs-20-4-which-schedule",
+      "permanent": true
+    },
+    {
+      "source": "/168-vs-204-fasting-which-works-better-for-autophagy",
+      "destination": "/blog/12-12-vs-16-8-vs-20-4-which-schedule",
+      "permanent": true
+    },
+    {
+      "source": "/168-vs-204-fasting-which-works-better-for-autophagy/",
+      "destination": "/blog/12-12-vs-16-8-vs-20-4-which-schedule",
+      "permanent": true
+    },
+    {
+      "source": "/rest-as-a-daily-detox",
+      "destination": "/blog/what-is-autophagy-a-beginners-guide",
+      "permanent": true
+    },
+    {
+      "source": "/rest-as-a-daily-detox/",
+      "destination": "/blog/what-is-autophagy-a-beginners-guide",
+      "permanent": true
+    },
+    {
+      "source": "/the-role-of-autophagy-in-weight-loss-and-beyond",
+      "destination": "/blog/what-is-autophagy-a-beginners-guide",
+      "permanent": true
+    },
+    {
+      "source": "/the-role-of-autophagy-in-weight-loss-and-beyond/",
+      "destination": "/blog/what-is-autophagy-a-beginners-guide",
+      "permanent": true
+    },
+    {
+      "source": "/living-in-the-autophagy-state",
+      "destination": "/blog/when-does-autophagy-actually-start",
+      "permanent": true
+    },
+    {
+      "source": "/living-in-the-autophagy-state/",
+      "destination": "/blog/when-does-autophagy-actually-start",
+      "permanent": true
+    },
+    {
+      "source": "/water-as-your-fasts-best-friend",
+      "destination": "/blog/hydration-and-electrolytes-while-fasting",
+      "permanent": true
+    },
+    {
+      "source": "/water-as-your-fasts-best-friend/",
+      "destination": "/blog/hydration-and-electrolytes-while-fasting",
+      "permanent": true
+    },
+    {
+      "source": "/%F0%9F%A5%91-avocado-chia-pudding",
+      "destination": "/blog/what-to-eat-when-breaking-a-fast",
+      "permanent": true
+    },
+    {
+      "source": "/%F0%9F%A5%91-avocado-chia-pudding/",
+      "destination": "/blog/what-to-eat-when-breaking-a-fast",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition-around-your-fast",
+      "destination": "/blog/what-to-eat-when-breaking-a-fast",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition-around-your-fast/",
+      "destination": "/blog/what-to-eat-when-breaking-a-fast",
+      "permanent": true
+    },
+    {
+      "source": "/what-to-eat-for-maximum-renewal",
+      "destination": "/blog/what-to-eat-when-breaking-a-fast",
+      "permanent": true
+    },
+    {
+      "source": "/what-to-eat-for-maximum-renewal/",
+      "destination": "/blog/what-to-eat-when-breaking-a-fast",
+      "permanent": true
+    },
+    {
+      "source": "/combine-rituals-for-maximum-energy",
+      "destination": "/blog/exercise-while-fasting-best-timing",
+      "permanent": true
+    },
+    {
+      "source": "/combine-rituals-for-maximum-energy/",
+      "destination": "/blog/exercise-while-fasting-best-timing",
+      "permanent": true
+    },
+    {
+      "source": "/autophagy-tips-for-athletes",
+      "destination": "/blog/exercise-while-fasting-best-timing",
+      "permanent": true
+    },
+    {
+      "source": "/autophagy-tips-for-athletes/",
+      "destination": "/blog/exercise-while-fasting-best-timing",
+      "permanent": true
+    },
+    {
+      "source": "/celebrate-progress-prepare-for-growth",
+      "destination": "/blog/how-to-track-your-fasting-progress",
+      "permanent": true
+    },
+    {
+      "source": "/celebrate-progress-prepare-for-growth/",
+      "destination": "/blog/how-to-track-your-fasting-progress",
+      "permanent": true
+    },
+    {
+      "source": "/living-fully-in-each-fast",
+      "destination": "/blog/how-to-do-a-24-hour-fast-safely",
+      "permanent": true
+    },
+    {
+      "source": "/living-fully-in-each-fast/",
+      "destination": "/blog/how-to-do-a-24-hour-fast-safely",
+      "permanent": true
+    },
+    {
+      "source": "/autophagy-tools-and-apps-fasting",
+      "destination": "/features",
+      "permanent": true
+    },
+    {
+      "source": "/autophagy-tools-and-apps-fasting/",
+      "destination": "/features",
+      "permanent": true
+    },
+    {
+      "source": "/autophagy-tools-and-apps-fasting/feed",
+      "destination": "/features",
+      "permanent": true
+    },
+    {
+      "source": "/autophagy-tools-and-apps-fasting/feed/",
+      "destination": "/features",
+      "permanent": true
+    },
+    {
+      "source": "/rewiring-your-mind-for-positivity",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/rewiring-your-mind-for-positivity/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/the-art-of-resting-the-mind",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/the-art-of-resting-the-mind/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/becoming-the-new-you/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/becoming-the-new-you/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/blog",
+      "permanent": true
     }
   ]
 }
